@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Sửa tài khoản</title></head>
+<body>
+<h2>Sửa thông tin tài khoản</h2>
+<form th:action="@{/update}" method="post" th:object="${account}">
+    <input type="hidden" th:field="*{id}"/>
+    Họ tên: <input type="text" th:field="*{fullName}"/><br>
+    Địa chỉ: <input type="text" th:field="*{address}"/><br>
+    SĐT: <input type="text" th:field="*{phone}"/><br>
+    <button type="submit">Cập nhật</button>
+</form>
+</body>
+</html>

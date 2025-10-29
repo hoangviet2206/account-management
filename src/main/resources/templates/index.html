@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Account List</title></head>
+<body>
+<h2>Danh sách tài khoản</h2>
+<a href="/add">Thêm tài khoản mới</a>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Họ tên</th><th>Địa chỉ</th><th>Số điện thoại</th><th>Trạng thái</th><th>Thao tác</th>
+    </tr>
+    <tr th:each="acc : ${accounts}">
+        <td th:text="${acc.id}"></td>
+        <td th:text="${acc.fullName}"></td>
+        <td th:text="${acc.address}"></td>
+        <td th:text="${acc.phone}"></td>
+        <td th:text="${acc.status}"></td>
+        <td>
+            <a th:href="@{'/edit/' + ${acc.id}}">Sửa</a> |
+            <a th:href="@{'/delete/' + ${acc.id}}">Xóa</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
